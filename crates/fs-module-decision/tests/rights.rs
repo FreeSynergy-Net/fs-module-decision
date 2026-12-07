@@ -227,7 +227,7 @@ async fn a_page_neither_shows_nor_counts_what_somebody_else_wrote_down() {
     let one = page(&fx.store, &s.own, &rules, &all, "", 1).await.unwrap();
     let two = page(&fx.store, &s.own, &rules, &all, &one.next, 1);
     let two = two.await.unwrap();
-    assert!(two.next.is_empty());
+    assert_eq!(two.next, "");
     let mut seen = [one.records[0].id.clone(), two.records[0].id.clone()];
     let mut want = [first, last];
     seen.sort();
