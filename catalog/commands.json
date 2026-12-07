@@ -1,0 +1,71 @@
+{
+  "module": "decision",
+  "version": "0.0.1",
+  "contract": "decision",
+  "scope": "own-contract",
+  "form_source_level": 2,
+  "provides": [],
+  "requires": [],
+  "commands": [
+    {
+      "capability": "decision.record",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-record",
+      "access": "write",
+      "params": [
+        { "path": "kind", "type": "text", "label": "decision.param.kind", "required": true },
+        { "path": "text", "type": "text", "label": "decision.param.text", "required": true },
+        { "path": "procedure", "type": "text", "label": "decision.param.procedure", "required": true },
+        { "path": "argument.<name>", "type": "number", "label": "decision.param.argument", "required": false },
+        { "path": "result", "type": "text", "label": "decision.param.result", "required": false },
+        { "path": "winner.<n>", "type": "text", "label": "decision.param.winner", "required": false },
+        { "path": "about", "type": "text", "label": "decision.param.about", "required": false },
+        { "path": "about_kind", "type": "text", "label": "decision.param.about_kind", "required": false },
+        { "path": "organization", "type": "text", "label": "decision.param.organization", "required": false },
+        { "path": "start_date", "type": "text", "label": "decision.param.start_date", "required": false },
+        { "path": "end_date", "type": "text", "label": "decision.param.end_date", "required": false }
+      ],
+      "help": { "topic": "decision-record", "text": { "en": "Write down a decision taken elsewhere: either result (pass or fail) or the winners.", "de": "Hält einen anderswo getroffenen Beschluss fest: entweder result (pass oder fail) oder die Gewinner." } }
+    },
+    {
+      "capability": "decision.link",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-link",
+      "access": "write",
+      "params": [{ "path": "task", "type": "text", "label": "decision.param.task", "required": true }],
+      "help": { "topic": "decision-link", "text": { "en": "Link a task to a decision.", "de": "Verknüpft eine Aufgabe mit einem Beschluss." } }, "revert": "decision.unlink"
+    },
+    {
+      "capability": "decision.unlink",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-unlink",
+      "access": "delete",
+      "params": [{ "path": "task", "type": "text", "label": "decision.param.task", "required": true }],
+      "help": { "topic": "decision-unlink", "text": { "en": "Remove the link to a task.", "de": "Entfernt die Verknüpfung zu einer Aufgabe." } }
+    },
+    {
+      "capability": "decision.delete",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-delete",
+      "access": "delete",
+      "params": [],
+      "help": { "topic": "decision-delete", "text": { "en": "Move a decision to the trash.", "de": "Legt einen Beschluss in den Papierkorb." } }, "revert": "decision.restore"
+    },
+    {
+      "capability": "decision.restore",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-restore",
+      "access": "write",
+      "params": [],
+      "help": { "topic": "decision-restore", "text": { "en": "Bring a decision back from the trash.", "de": "Holt einen Beschluss aus dem Papierkorb zurück." } }
+    },
+    {
+      "capability": "decision.purge",
+      "call": "FormSource.invoke",
+      "label": "decision.cmd.decision-purge",
+      "access": "delete",
+      "params": [],
+      "help": { "topic": "decision-purge", "text": { "en": "Delete a trashed decision for good.", "de": "Löscht einen Beschluss im Papierkorb endgültig." } }
+    }
+  ]
+}
