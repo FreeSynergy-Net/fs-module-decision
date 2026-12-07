@@ -108,12 +108,8 @@ async fn while_the_rights_are_not_decided_nobody_does_or_sees_anything() {
         assert!(!said.is_allowed(), "{key}");
         assert_eq!(said, fs_interfaces::module::Verdict::deny(NOT_DECIDED));
     }
-    assert!(
-        fx.page(&DecisionRules, &Where::default())
-            .await
-            .records
-            .is_empty()
-    );
+    let seen = fx.page(&DecisionRules, &Where::default()).await;
+    assert_eq!(seen.records.len(), 0);
 }
 
 #[tokio::test]
@@ -162,7 +158,7 @@ fn the_three_kinds() {
                 .all(|p| procedures.get(p).is_some())
         );
         assert!(kind.commands().is_empty() && kind.carries().is_empty());
-        assert!(kind.effect(&Decided::new(&about, &[], &[])).is_empty());
+        assert_eq!(kind.effect(&Decided::new(&about, &[], &[])).len(), 0);
         assert!(kind.roll().is_none());
     }
     let group = kinds.get("resolution").unwrap().electorate(&about);

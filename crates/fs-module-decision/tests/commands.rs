@@ -133,12 +133,8 @@ async fn trash_restore_purge() {
             .await
             .is_err()
     );
-    assert!(
-        fx.page(&Seeing(""), &Where::default())
-            .await
-            .records
-            .is_empty()
-    );
+    let trashed = fx.page(&Seeing(""), &Where::default()).await;
+    assert_eq!(trashed.records.len(), 0);
     fx.run("decision.restore", on, &[]).await.unwrap();
     fx.run("decision.delete", on, &[]).await.unwrap();
     fx.run("decision.purge", on, &[]).await.unwrap();
