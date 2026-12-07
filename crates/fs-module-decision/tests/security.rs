@@ -1,17 +1,14 @@
-//! Rule R1, the rules that are not decided, what a page gives away, and the three kinds.
+//! Rule R1, what a page gives away, and the three kinds. The rights are in `rights.rs`.
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
 mod common;
 
 use common::*;
-use fs_interfaces::module::{Ask, RightsRules};
 use fs_interfaces::object::{Command, ConditionSpec, Keyed, Object, ObjectRef};
 use fs_module_decision::effect::{OUTSIDE_COMMANDS, effect_of};
 use fs_module_decision::kind::{AiRule, Decided, DecisionKind, standard};
-use fs_module_decision::rules::{DecisionRules, NOT_DECIDED};
 use fs_module_decision::store::{Where, page};
-use fs_types::Utc;
 
 /// A kind of a test whose effect is the keys given; it declares only `member.add`.
 struct Acting(&'static [&'static str]);
@@ -95,21 +92,6 @@ async fn r1_only_the_kind_of_the_record_acts() {
     let decided = Decided::new(&about, &[], &[]);
     let got = effect_of(&fx.store, id(&d), &Acting(&["group.member.add"]), &decided).await;
     assert_eq!(got.unwrap_err().detail, "kind-is-not-the-records");
-}
-
-#[tokio::test]
-async fn while_the_rights_are_not_decided_nobody_does_or_sees_anything() {
-    let fx = Fx::new().await;
-    let d = fx.decision().await;
-    let who = context();
-    for key in fx.all.keys() {
-        let ask = Ask::new(&who, key, Some(&d), Utc::from_millis(2_000));
-        let said = DecisionRules.may(&ask);
-        assert!(!said.is_allowed(), "{key}");
-        assert_eq!(said, fs_interfaces::module::Verdict::deny(NOT_DECIDED));
-    }
-    let seen = fx.page(&DecisionRules, &Where::default()).await;
-    assert_eq!(seen.records.len(), 0);
 }
 
 #[tokio::test]

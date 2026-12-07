@@ -10,6 +10,7 @@ use common::*;
 use fs_module::{CommandKind, read_commands};
 use fs_module_decision::command::handlers;
 use fs_module_decision::kind::standard;
+use fs_module_decision::rules::person_only;
 use fs_module_decision::store::Where;
 
 const COMMANDS: &str = include_str!("../../../catalog/commands.json");
@@ -152,4 +153,29 @@ fn declared_is_handled_and_open_and_close_are_not_declared() {
     let all = handlers(Arc::new(standard().unwrap())).unwrap();
     assert_eq!(keys, all.keys().collect::<Vec<_>>());
     assert!(!keys.contains(&"decision.open") && !keys.contains(&"decision.close"));
+}
+
+#[tokio::test]
+async fn record_refuses_a_command_that_names_a_record() {
+    let fx = Fx::new().await;
+    let d = fx.decision().await;
+    let args = [&BASE[..], &[("result", "pass")]].concat();
+    let got = fx.run("decision.record", Some(&d), &args).await;
+    assert_eq!(got.unwrap_err().detail, "record-not-expected");
+    assert_eq!(fx.count("SELECT count(*) FROM objects").await, 1);
+}
+
+#[test]
+fn the_declaration_says_human_only_for_exactly_the_persons_own_commands() {
+    let mut said: Vec<&str> = COMMANDS
+        .split("\"capability\": \"")
+        .skip(1)
+        .filter(|part| part.contains("\"human_only\": true"))
+        .filter_map(|part| part.split('"').next())
+        .collect();
+    said.sort_unstable();
+    let mut want: Vec<&str> = person_only().collect();
+    want.sort_unstable();
+    assert_eq!(said, want);
+    assert_eq!(want, ["decision.purge", "decision.record"]);
 }

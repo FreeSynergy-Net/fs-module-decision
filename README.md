@@ -8,7 +8,9 @@ the Popolo specification.
 task, what it is about and kind; the rule that an effect holds only commands its kind declared. What is NOT here yet: opening and
 closing a vote; kinds with an effect (`admission`, `join`, `widen`); the service; texts.
 
-**Rights: not decided yet, so nobody may do or see anything** through the rules of this module.
+**Rights (version 1):** what somebody wrote down is theirs. A person records, in person; only they read, link and delete it
+(also through a run on their seat whose profile lists the command), and only they, in person, purge it. Nobody acts for a
+group yet: the organization and what a decision is about are what the recorder says.
 
 **What does NOT belong here:** collecting answers (`fs-module-survey`), counting (`fs-lib-tally`), windows, group logic.
 
@@ -33,6 +35,8 @@ Aufgaben; der Papierkorb; Lesen seitenweise, eingegrenzt nach Umfrage, Aufgabe, 
 nur Befehle enthält, die ihre Art angemeldet hat. NOCH NICHT hier: Abstimmung eröffnen und schließen; Arten mit Wirkung; der
 Dienst; Texte.
 
-**Rechte: noch nicht entschieden, deshalb darf über die Regeln dieses Moduls niemand etwas tun oder sehen.**
+**Rechte (Version 1):** was jemand festgehalten hat, gehört ihm. Eine Person hält selbst fest; nur sie liest, verknüpft und
+löscht den Eintrag (auch durch einen run auf ihrem Platz, dessen Profil den Befehl nennt), und nur sie selbst löscht ihn
+endgültig. Für eine Gruppe handelt noch niemand: Organisation und Gegenstand sind die Angabe dessen, der festhält.
 
 Mit Hilfe von Claude (KI, Anthropic; Claude Sonnet 5.5) gebaut. Lizenz Apache-2.0.

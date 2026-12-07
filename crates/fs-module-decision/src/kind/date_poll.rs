@@ -1,4 +1,4 @@
-//! `date-poll`: those invited say yes, if needed or no per date. No AI until somebody with the right to say so does.
+//! `date-poll`: those invited say yes, if needed or no per date. No AI, and nobody can switch it on.
 //!
 //! Pattern: Strategy in a Registry.
 

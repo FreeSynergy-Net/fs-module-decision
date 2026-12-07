@@ -2,4 +2,5 @@
 
 ## 0.0.1 (not released)
 
-- First package (DS-6): the decision in typed tables (Popolo words), the kinds `resolution`, `poll`, `date-poll`, `decision.record` / `link` / `unlink`, `records.trash`, reading by page, rule R1 for effects. The rights are not decided: the rules refuse everything. `fs-tally` 0.3.0 from its commit until it is in the registry.
+- First package (DS-6): the decision in typed tables (Popolo words), the kinds `resolution`, `poll`, `date-poll`, `decision.record` / `link` / `unlink`, `records.trash`, reading by page, rule R1 for effects. At this step the rules refused everything. `fs-tally` 0.3.0 from its commit until it is in the registry.
+- Rights v1 (DS-6b): a person records, in person; the owner of the record alone reads, links, unlinks, deletes and restores it (also through a run on their seat) and purges it in person; `decision.record` and `decision.purge` are declared `human_only`. The service brings the port `Owners`; the permit of a run's profile is asked by its receiving end.

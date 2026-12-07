@@ -14,3 +14,16 @@ pub(super) const CHOOSING: [&str; 10] = [
     "supermajority",
     "systemic-consensing",
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::CHOOSING;
+
+    #[test]
+    fn every_word_of_the_list_is_a_key_of_fs_tally() {
+        let methods = fs_tally::methods();
+        for word in CHOOSING {
+            assert!(methods.get(word).is_some(), "{word}");
+        }
+    }
+}

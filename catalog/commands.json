@@ -12,6 +12,7 @@
       "call": "FormSource.invoke",
       "label": "decision.cmd.decision-record",
       "access": "write",
+      "human_only": true,
       "params": [
         { "path": "kind", "type": "text", "label": "decision.param.kind", "required": true },
         { "path": "text", "type": "text", "label": "decision.param.text", "required": true },
@@ -64,6 +65,7 @@
       "call": "FormSource.invoke",
       "label": "decision.cmd.decision-purge",
       "access": "delete",
+      "human_only": true,
       "params": [],
       "help": { "topic": "decision-purge", "text": { "en": "Delete a trashed decision for good.", "de": "Löscht einen Beschluss im Papierkorb endgültig." } }
     }

@@ -14,6 +14,8 @@ use fs_module_decision::store::{Store, Where, page};
 use fs_objects::v5::codec::{get_int, parse_id};
 use fs_types::{BasicValue, ObjectId, PersonArt, PersonRef, Reference, Utc};
 
+pub mod seats;
+
 pub const TASK: &str = "https://example.org/tasks/1";
 pub const GROUP: &str = "urn:uuid:0190a000-0000-7000-8000-0000000000aa";
 
@@ -66,6 +68,16 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, Refusal> {
+        self.run_as(context(), key, record, args).await
+    }
+
+    pub async fn run_as(
+        &self,
+        who: Context,
+        key: &str,
+        record: Option<&str>,
+        args: &[(&str, &str)],
+    ) -> Result<Applied, Refusal> {
         let mut command = Command::new("Decision", "Update", key);
         if let Some(r) = record {
             command = command.on(r);
@@ -73,7 +85,7 @@ impl Fx {
         for (k, v) in args {
             command = command.arg(k, v);
         }
-        let sent = command.stamped_by_connection(context(), Utc::from_millis(2_000));
+        let sent = command.stamped_by_connection(who, Utc::from_millis(2_000));
         self.all.get(key).unwrap().run(&self.store, &sent).await
     }
 
