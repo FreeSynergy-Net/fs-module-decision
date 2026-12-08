@@ -9,7 +9,21 @@ license.workspace = true
 rust-version.workspace = true
 publish = ["freesynergy"]
 
+[features]
+default = ["maker"]
+# `maker()` and `DecisionMaker`, for a program that links the module in.
+maker = ["dep:fs-rpc", "dep:fs-kernel-registry"]
+
+[[test]]
+name = "maker"
+required-features = ["maker"]
+
 [dependencies]
+# The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
+fs-module = { version = "0.5.5", registry = "freesynergy" }
+# The maker only: the door `Guarded` and the `Maker` of a linked program.
+fs-rpc = { version = "0.5", registry = "freesynergy", optional = true }
+fs-kernel-registry = { version = "0.5.5", registry = "freesynergy", optional = true }
 # The contract: Registry, ConditionSpec, Command, Handler, Stamped, RightsRules, Page, Refusal.
 fs-interfaces = { version = "0.5.5", registry = "freesynergy" }
 fs-types = { version = "0.1.2", registry = "freesynergy" }
@@ -19,6 +33,7 @@ fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
 fs-tally = { version = "0.3.0", git = "https://github.com/FreeSynergy-Net/fs-lib-tally", rev = "6a67bb8544f5f288850ee5ae45cf682ead57ffb5" }
 
 [dev-dependencies]
-# The reader of `catalog/commands.json` the host uses.
-fs-module = { version = "0.5.5", registry = "freesynergy" }
-tokio = { version = "1", features = ["rt", "macros", "time"] }
+capnp = "0.27"
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "net", "sync", "time"] }

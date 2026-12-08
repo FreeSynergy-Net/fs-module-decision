@@ -3,10 +3,10 @@
 FreeSynergy module `decision`: what was decided, by which kind of decision and which procedure. The words of the record follow
 the Popolo specification.
 
-**Status: 0.0.1, not released, no service yet.** What is here: the decision in typed tables; the kinds `resolution`, `poll` and
+**Status: 0.0.1, not released; core and maker for a linked program, no service binary yet.** What is here: the decision in typed tables; the kinds `resolution`, `poll` and
 `date-poll` as objects; writing down a decision taken elsewhere; links to tasks; the trash; reading by page, narrowed by survey,
 task, what it is about and kind; the rule that an effect holds only commands its kind declared. What is NOT here yet: opening and
-closing a vote; kinds with an effect (`admission`, `join`, `widen`); the service; texts.
+closing a vote; kinds with an effect (`admission`, `join`, `widen`); the service binary; texts.
 
 **Rights (version 1):** what somebody wrote down is theirs. A person records, in person; only they read, link and delete it
 (also through a run on their seat whose profile lists the command), and only they, in person, purge it. Nobody acts for a

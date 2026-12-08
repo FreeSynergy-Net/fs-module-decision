@@ -24,8 +24,14 @@
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
 pub mod command;
+pub mod core;
 pub mod effect;
 pub mod kind;
+#[cfg(feature = "maker")]
+pub mod maker;
 pub mod refuse;
 pub mod rules;
 pub mod store;
+
+#[cfg(feature = "maker")]
+pub use maker::{DecisionMaker, build, maker};

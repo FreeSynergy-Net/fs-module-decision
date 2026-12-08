@@ -123,7 +123,7 @@ impl Script for Record {
 
         let now = sent.at().millis();
         let id = new_id(now).map_err(layer)?;
-        envelope::insert(c, id, "Decision", motion, &sent.who().person, now)
+        envelope::insert(c, id, "Decision", motion, sent.who().person(), now)
             .await
             .map_err(layer)?;
         let row = vec![

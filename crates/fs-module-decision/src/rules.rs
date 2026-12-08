@@ -11,7 +11,9 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Actor, Ask, Caller, Context, HiddenReason, RightsRules, Verdict};
+use fs_interfaces::module::{
+    Actor, Ask, Caller, Context, HiddenReason, READ_COMMAND, RightsRules, Verdict,
+};
 use fs_types::BasicValue;
 
 /// The reason when there is no living connection behind the context.
@@ -51,7 +53,9 @@ const OWNER_IN_PERSON: Right = Right {
     owner_only: true,
 };
 
-const RIGHTS: [(&str, Right); 6] = [
+const RIGHTS: [(&str, Right); 7] = [
+    // The word the door asks per record it shows: reading is the owner's, as `hidden` says.
+    (READ_COMMAND, OWNER),
     ("decision.record", WRITES_DOWN),
     ("decision.link", OWNER),
     ("decision.unlink", OWNER),
@@ -70,11 +74,11 @@ pub fn person_only() -> impl Iterator<Item = &'static str> {
 
 /// Why this seat may not send at all, whatever the record; `None` = it may. A run is let on only where `runs` says so.
 fn seat(who: &Context, runs: bool) -> Option<&'static str> {
-    if !matches!(who.caller, Caller::Connection { .. }) || !who.link().living() {
+    if !matches!(who.caller(), Caller::Connection { .. }) || !who.link().living() {
         return Some(NO_CONNECTION);
     }
     // The actors are named: one added later is refused until somebody decides about it.
-    let in_run = who.in_a_run() && matches!(who.actor, Actor::Person | Actor::Bot);
+    let in_run = who.in_a_run() && matches!(who.actor(), Actor::Person | Actor::Bot);
     (!(who.in_person() || (runs && in_run))).then_some(NOT_A_PERSON)
 }
 
@@ -94,7 +98,7 @@ impl DecisionRules {
     fn owns(&self, who: &Context, record: Option<&str>) -> bool {
         record
             .and_then(|r| self.owners.owner_of(r))
-            .is_some_and(|owner| owner == who.person.id.canonical())
+            .is_some_and(|owner| owner == who.person().id.canonical())
     }
 }
 

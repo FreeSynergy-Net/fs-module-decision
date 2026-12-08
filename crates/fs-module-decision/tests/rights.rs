@@ -1,7 +1,7 @@
 //! Rights v1 (SECURITY): every command × every kind of sender, and what each of them reads.
 //!
 //! Pattern: Table-driven test over the rules, with owners read from the envelopes of a real database. The permit of a
-//! run's profile is the receiving end's step and this module has no service yet: [`Fx::send`] stands in for it with the
+//! run's profile is the receiving end's step (the door `Guarded`): [`Fx::send`] stands in for it with the
 //! contract's own `Permit::lists`, so the row "run without the key" proves the order of the two locks, not a lock of ours.
 //!
 //! NOT tested (DS6b-T2): a sender that is not `Caller::Connection` but has a living link. `fs-interfaces` 0.5.5 has no other
@@ -148,7 +148,7 @@ impl Fx {
         args: &[(&str, &str)],
     ) -> Result<Applied, String> {
         let permit = Permit::of(permit.iter().copied(), vec![], Budget::default()).unwrap();
-        if who.run.is_some() && !permit.lists(key) {
+        if who.in_a_run() && !permit.lists(key) {
             return Err("outside-profile".into());
         }
         if let Some(why) = said(&rules(self).await, who, key, record) {
