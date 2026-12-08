@@ -3,6 +3,10 @@
 //! Pattern: Table-driven test over the rules, with owners read from the envelopes of a real database. The permit of a
 //! run's profile is the receiving end's step and this module has no service yet: [`Fx::send`] stands in for it with the
 //! contract's own `Permit::lists`, so the row "run without the key" proves the order of the two locks, not a lock of ours.
+//!
+//! NOT tested (DS6b-T2): a sender that is not `Caller::Connection` but has a living link. `fs-interfaces` 0.5.5 has no other
+//! `Caller`, so no such context can be built. The rules already refuse it (`no-connection`); the contract version that adds
+//! a second `Caller` brings the row here: refused for every command, and reads nothing.
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 

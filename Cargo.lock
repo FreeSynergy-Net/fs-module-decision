@@ -676,7 +676,8 @@ checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
 [[package]]
 name = "fs-interfaces"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "b842ac1b07ade10487f5c7e8922bcd39ca90d898199ae6d22e51877e13bfbf19"
 dependencies = [
  "capnp",
  "fs-kernel-formats",
@@ -705,7 +706,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "b9fb730af080a6c15912b4730fef611ce66f1b38f9dd7b0bb00c3fe70e63001a"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -713,12 +715,14 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "34127cee5bd7d5d8b7d56d3a2d42f554c657091da755075878b72c4ad53569be"
 
 [[package]]
 name = "fs-module"
 version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1#6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "d08536361772370e5eeeec13a27e062d52910daeb6895b0e839db2144ff05bd1"
 dependencies = [
  "capnp",
  "capnp-rpc",
