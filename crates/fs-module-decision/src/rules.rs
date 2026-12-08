@@ -73,10 +73,9 @@ fn seat(who: &Context, runs: bool) -> Option<&'static str> {
     if !matches!(who.caller, Caller::Connection { .. }) || !who.link().living() {
         return Some(NO_CONNECTION);
     }
-    let in_person = who.actor == Actor::Person && who.run.is_none();
     // The actors are named: one added later is refused until somebody decides about it.
-    let in_run = who.run.is_some() && matches!(who.actor, Actor::Person | Actor::Bot);
-    (!(in_person || (runs && in_run))).then_some(NOT_A_PERSON)
+    let in_run = who.in_a_run() && matches!(who.actor, Actor::Person | Actor::Bot);
+    (!(who.in_person() || (runs && in_run))).then_some(NOT_A_PERSON)
 }
 
 /// The rules of the decision module.

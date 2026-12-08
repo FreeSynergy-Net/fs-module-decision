@@ -11,7 +11,8 @@ publish = ["freesynergy"]
 
 [dependencies]
 # The contract: Registry, ConditionSpec, Command, Handler, Stamped, RightsRules, Page, Refusal.
-fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
+# 0.5.5 (`Context::in_person`) is not in the registry yet: pinned to its commit.
+fs-interfaces = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1" }
 fs-types = { version = "0.1.2", registry = "freesynergy" }
 fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
 # The registry of counting procedures: a procedure word and its arguments are checked by its object. Nothing is counted here.
@@ -20,5 +21,5 @@ fs-tally = { version = "0.3.0", git = "https://github.com/FreeSynergy-Net/fs-lib
 
 [dev-dependencies]
 # The reader of `catalog/commands.json` the host uses.
-fs-module = { version = "0.5.4", registry = "freesynergy" }
+fs-module = { version = "0.5.5", git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "6445ad9a3043aeaa4cfe712ad90dc0ce03df36d1" }
 tokio = { version = "1", features = ["rt", "macros", "time"] }
