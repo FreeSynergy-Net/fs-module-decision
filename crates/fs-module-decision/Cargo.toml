@@ -20,17 +20,17 @@ required-features = ["maker"]
 
 [dependencies]
 # The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
-fs-module = { version = "0.6.0", registry = "freesynergy" }
+fs-module = { version = "0.6.1", registry = "freesynergy" }
 # The maker only: the door `Guarded` and the `Maker` of a linked program.
 fs-rpc = { version = "0.6.0", registry = "freesynergy", optional = true }
-fs-kernel-registry = { version = "0.6.0", registry = "freesynergy", optional = true }
+fs-kernel-registry = { version = "0.6.1", registry = "freesynergy", optional = true }
 # The contract: Registry, ConditionSpec, Command, Handler, Stamped, RightsRules, Page, Refusal.
-fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
-fs-types = { version = "0.1.2", registry = "freesynergy" }
-fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
+fs-interfaces = { version = "0.6.1", registry = "freesynergy" }
+fs-types = { version = "0.1.5", registry = "freesynergy" }
+fs-objects = { version = "0.2", registry = "freesynergy", features = ["v5"] }
 # The registry of counting procedures: a procedure word and its arguments are checked by its object. Nothing is counted here.
 # 0.3.0 is not in the registry yet: pinned to its commit.
-fs-tally = { version = "0.3.0", git = "https://github.com/FreeSynergy-Net/fs-lib-tally", rev = "6a67bb8544f5f288850ee5ae45cf682ead57ffb5" }
+fs-tally = { version = "0.4", registry = "freesynergy" }
 
 [dev-dependencies]
 capnp = "0.27"
