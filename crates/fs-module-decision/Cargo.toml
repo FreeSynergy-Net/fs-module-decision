@@ -20,12 +20,12 @@ required-features = ["maker"]
 
 [dependencies]
 # The reader of the embedded `data/commands.json` and the `Declaration` the wrapper asks.
-fs-module = { version = "0.5.5", registry = "freesynergy" }
+fs-module = { version = "0.6.0", registry = "freesynergy" }
 # The maker only: the door `Guarded` and the `Maker` of a linked program.
-fs-rpc = { version = "0.5", registry = "freesynergy", optional = true }
-fs-kernel-registry = { version = "0.5.5", registry = "freesynergy", optional = true }
+fs-rpc = { version = "0.6.0", registry = "freesynergy", optional = true }
+fs-kernel-registry = { version = "0.6.0", registry = "freesynergy", optional = true }
 # The contract: Registry, ConditionSpec, Command, Handler, Stamped, RightsRules, Page, Refusal.
-fs-interfaces = { version = "0.5.5", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
 fs-types = { version = "0.1.2", registry = "freesynergy" }
 fs-objects = { version = "0.1", registry = "freesynergy", features = ["v5"] }
 # The registry of counting procedures: a procedure word and its arguments are checked by its object. Nothing is counted here.
