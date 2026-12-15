@@ -12,6 +12,7 @@ use fs_module_decision::command::handlers;
 use fs_module_decision::kind::standard;
 use fs_module_decision::rules::person_only;
 use fs_module_decision::store::Where;
+use fs_types::contract_name::CheckedName;
 
 const COMMANDS: &str = include_str!("../../../catalog/commands.json");
 
@@ -25,7 +26,8 @@ async fn refused(fx: &Fx, args: &[(&str, &str)]) -> String {
     fx.run("decision.record", None, args)
         .await
         .unwrap_err()
-        .detail
+        .detail()
+        .to_owned()
 }
 
 #[tokio::test]
@@ -161,7 +163,7 @@ async fn record_refuses_a_command_that_names_a_record() {
     let d = fx.decision().await;
     let args = [&BASE[..], &[("result", "pass")]].concat();
     let got = fx.run("decision.record", Some(&d), &args).await;
-    assert_eq!(got.unwrap_err().detail, "record-not-expected");
+    assert_eq!(got.unwrap_err().detail(), "record-not-expected");
     assert_eq!(fx.count("SELECT count(*) FROM objects").await, 1);
 }
 

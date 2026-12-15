@@ -5,8 +5,10 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use fs_interfaces::module::{Actor, Ask, Caller, Connection, Context, RightsRules, Verdict};
+use fs_interfaces::module::{Actor, Ask, Caller, Connection, Context};
 use fs_interfaces::object::ProfileRef;
+use fs_kernel_decision::Why;
+use fs_kernel_decision::{Decide, Ruling};
 use fs_module_decision::rules::{DecisionRules, Owners};
 use fs_objects::v5::codec::{get_id, get_text, id_text};
 use fs_types::{BasicValue, PersonArt, PersonRef, Reference, Utc};
@@ -90,9 +92,9 @@ pub fn said(
     key: &str,
     record: Option<&str>,
 ) -> Option<String> {
-    match rules.may(&Ask::new(who, key, record, Utc::from_millis(2_000))) {
-        Verdict::Allow => None,
-        Verdict::Deny { reason } => Some(reason),
+    match rules.decide(&Ask::new(who, key, record, Utc::from_millis(2_000))) {
+        Ruling::Yes(_) => None,
+        Ruling::No(denied) => Some(denied.code().to_string()),
         other => panic!("{other:?}"),
     }
 }

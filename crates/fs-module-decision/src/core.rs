@@ -45,7 +45,7 @@ fn declared() -> Result<Declaration, Refusal> {
     // `declaration` reads the key, kind, activity and the flags; record or set plays no part in it
     let text = include_str!("../data/commands.json");
     let commands = read_commands(text, |_| CommandKind::Set)
-        .map_err(|e| Refusal::of("bad-arguments", 400, &e.to_string()))?;
+        .map_err(|e| Refusal::from_wire("bad-arguments", 400, &e.to_string(), None))?;
     declaration(&commands)
 }
 
@@ -55,9 +55,9 @@ impl DecisionCore {
     /// # Errors
     /// The store is unavailable, or what is declared and what is handled differ: no module then.
     pub async fn open(store: Store) -> Result<Self, Refusal> {
-        let kinds = standard().map_err(|_| Refusal::of("internal", 500, "kinds"))?;
-        let commands =
-            handlers(Arc::new(kinds)).map_err(|_| Refusal::of("internal", 500, "commands"))?;
+        let kinds = standard().map_err(|_| Refusal::from_wire("internal", 500, "kinds", None))?;
+        let commands = handlers(Arc::new(kinds))
+            .map_err(|_| Refusal::from_wire("internal", 500, "commands", None))?;
         let declared = declared()?;
         declared.handled_by(commands.keys())?;
         let ledger = Arc::new(Ledger::default());
@@ -93,7 +93,12 @@ impl ModuleRead for DecisionCore {
     async fn page(&self, cx: &Context, q: PageQuery) -> Result<Page, Refusal> {
         let form = parse_key(&q.form);
         if form.is_none_or(|(name, v)| (name, v.major, v.minor) != ("rows", 1, 0)) {
-            return Err(Refusal::of("unknown-form", 404, "only rows@1.0.0"));
+            return Err(Refusal::from_wire(
+                "unknown-form",
+                404,
+                "only rows@1.0.0",
+                None,
+            ));
         }
         if !q.scope.is_empty() {
             return Err(Refusal::unknown_scope("this module has no scopes"));
@@ -108,7 +113,12 @@ impl ModuleRead for DecisionCore {
     }
 
     async fn blob(&self, _cx: &Context, _record: &str, _field: &str) -> Result<Blob, Refusal> {
-        Err(Refusal::of("unsupported", 501, "no file field"))
+        Err(Refusal::from_wire(
+            "unsupported",
+            501,
+            "no file field",
+            None,
+        ))
     }
 
     async fn changes(&self, _cx: &Context, _q: ChangesQuery) -> Result<ChangePage, Refusal> {
@@ -126,7 +136,7 @@ impl ModuleCore for DecisionCore {
         let handler = self
             .commands
             .get(key)
-            .ok_or_else(|| Refusal::of("unknown-command", 404, "no such command"))?;
+            .ok_or_else(|| Refusal::from_wire("unknown-command", 404, "no such command", None))?;
         let done = handler.run(&self.store, sent).await?;
         // The change is committed; if the ledger cannot read, a new record has no owner until the next read (closed).
         let _ = self.ledger.read(&self.store).await;
@@ -139,7 +149,12 @@ impl ModuleCore for DecisionCore {
         _step: StepRef,
         _at: Utc,
     ) -> Result<Applied, Refusal> {
-        Err(Refusal::of("not-revertible", 422, "no change is recorded"))
+        Err(Refusal::from_wire(
+            "not-revertible",
+            422,
+            "no change is recorded",
+            None,
+        ))
     }
 
     async fn command_of(&self, _cx: &Context, _change: &str) -> Result<Option<String>, Refusal> {

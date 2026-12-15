@@ -12,8 +12,9 @@
 use std::sync::Arc;
 
 use fs_interfaces::module::{
-    Actor, Ask, Caller, Context, HiddenReason, READ_COMMAND, RightsRules, Verdict,
+    Actor, Allowed, Ask, Caller, Context, Denied, HiddenReason, READ_COMMAND, RightsRules,
 };
+use fs_kernel_decision::{Decide, Ruling};
 use fs_types::BasicValue;
 
 /// The reason when there is no living connection behind the context.
@@ -102,20 +103,25 @@ impl DecisionRules {
     }
 }
 
-impl RightsRules for DecisionRules {
-    fn may(&self, ask: &Ask<'_>) -> Verdict {
+impl Decide<Ask<'_>> for DecisionRules {
+    type Yes = Allowed;
+    type No = Denied;
+
+    fn decide(&self, ask: &Ask<'_>) -> Ruling<Allowed, Denied> {
         let Some((_, right)) = RIGHTS.iter().find(|(key, _)| *key == ask.command) else {
-            return Verdict::deny(NO_RIGHT);
+            return Ruling::No(Denied::fixed(NO_RIGHT));
         };
         if let Some(why) = seat(ask.who, !right.person_only) {
-            return Verdict::deny(why);
+            return Ruling::No(Denied::fixed(why));
         }
         if right.owner_only && !self.owns(ask.who, ask.record) {
-            return Verdict::deny(NOT_THE_OWNER);
+            return Ruling::No(Denied::fixed(NOT_THE_OWNER));
         }
-        Verdict::Allow
+        Ruling::Yes(Allowed::new())
     }
+}
 
+impl RightsRules for DecisionRules {
     fn hidden(&self, who: &Context, record: &str, _field: &str) -> Option<HiddenReason> {
         (seat(who, true).is_some() || !self.owns(who, Some(record)))
             .then_some(HiddenReason::NoRight)

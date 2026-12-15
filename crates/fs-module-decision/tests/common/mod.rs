@@ -5,13 +5,15 @@
 use std::sync::Arc;
 
 use fs_interfaces::module::{
-    Actor, Applied, Ask, Caller, Context, HiddenReason, Page, Refusal, RightsRules, Verdict,
+    Actor, Allowed, Applied, Ask, Caller, Context, Denied, HiddenReason, Page, Refusal, RightsRules,
 };
 use fs_interfaces::object::{Command, Handlers};
+use fs_kernel_decision::{Decide, Ruling};
 use fs_module_decision::command::handlers;
 use fs_module_decision::kind::{DecisionKinds, standard};
 use fs_module_decision::store::{Store, Where, page};
 use fs_objects::v5::codec::{get_int, parse_id};
+use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 use fs_types::{BasicValue, ObjectId, PersonArt, PersonRef, Reference, Utc};
 
 pub mod seats;
@@ -22,11 +24,16 @@ pub const GROUP: &str = "urn:uuid:0190a000-0000-7000-8000-0000000000aa";
 /// Rules of a test: everything is seen, except records that carry the field named here.
 pub struct Seeing(pub &'static str);
 
-impl RightsRules for Seeing {
-    fn may(&self, _ask: &Ask<'_>) -> Verdict {
-        Verdict::Allow
-    }
+impl Decide<Ask<'_>> for Seeing {
+    type Yes = Allowed;
+    type No = Denied;
 
+    fn decide(&self, _ask: &Ask<'_>) -> Ruling<Allowed, Denied> {
+        Ruling::Yes(Allowed::new())
+    }
+}
+
+impl RightsRules for Seeing {
     fn hidden(&self, _who: &Context, _record: &str, field: &str) -> Option<HiddenReason> {
         (field == self.0).then_some(HiddenReason::NoRight)
     }
@@ -78,7 +85,11 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, Refusal> {
-        let mut command = Command::new("Decision", "Update", key);
+        let mut command = Command::new(
+            KindName::parse("Decision").expect("a kind name"),
+            "Update",
+            &CommandKey::parse(key).expect("a command key"),
+        );
         if let Some(r) = record {
             command = command.on(r);
         }

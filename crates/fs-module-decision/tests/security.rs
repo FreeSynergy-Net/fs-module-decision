@@ -9,6 +9,7 @@ use fs_interfaces::object::{Command, ConditionSpec, Keyed, Object, ObjectRef};
 use fs_module_decision::effect::{OUTSIDE_COMMANDS, effect_of};
 use fs_module_decision::kind::{AiRule, Decided, DecisionKind, standard};
 use fs_module_decision::store::{Where, page};
+use fs_types::contract_name::{CheckedName, CommandKey, KindName};
 
 /// A kind of a test whose effect is the keys given; it declares only `member.add`.
 struct Acting(&'static [&'static str]);
@@ -39,7 +40,13 @@ impl DecisionKind for Acting {
     fn effect(&self, _decided: &Decided<'_>) -> Vec<Command> {
         self.0
             .iter()
-            .map(|key| Command::new("Group", "Add", key))
+            .map(|key| {
+                Command::new(
+                    KindName::parse("Group").expect("a kind name"),
+                    "Add",
+                    &CommandKey::parse(key).expect("a command key"),
+                )
+            })
             .collect()
     }
 }
@@ -61,12 +68,12 @@ async fn effect(keys: &'static [&'static str]) -> (Result<usize, String>, i64) {
         0,
         "recording has no effect"
     );
-    let about = ObjectRef::new("Group", GROUP);
+    let about = ObjectRef::new(KindName::parse("Group").expect("a kind name"), GROUP);
     let decided = Decided::new(&about, &[], &[]);
     let got = effect_of(&fx.store, id(&d), &Acting(keys), &decided)
         .await
         .map(|all| all.len())
-        .map_err(|r| r.detail);
+        .map_err(|r| r.detail().to_owned());
     let sql =
         "SELECT count(*) FROM decision_decision WHERE effect_refused = 'effect-outside-commands'";
     (got, fx.count(sql).await)
@@ -88,10 +95,10 @@ async fn r1_one_command_outside_hands_nothing_on_and_the_refusal_is_recorded() {
 async fn r1_only_the_kind_of_the_record_acts() {
     let fx = Fx::new().await;
     let d = fx.decision().await;
-    let about = ObjectRef::new("Group", GROUP);
+    let about = ObjectRef::new(KindName::parse("Group").expect("a kind name"), GROUP);
     let decided = Decided::new(&about, &[], &[]);
     let got = effect_of(&fx.store, id(&d), &Acting(&["group.member.add"]), &decided).await;
-    assert_eq!(got.unwrap_err().detail, "kind-is-not-the-records");
+    assert_eq!(got.unwrap_err().detail(), "kind-is-not-the-records");
 }
 
 #[tokio::test]
@@ -124,7 +131,7 @@ async fn a_page_leaves_a_hidden_record_out_and_counts_nothing_of_it() {
 fn the_three_kinds() {
     let kinds = standard().unwrap();
     let procedures = fs_tally::methods();
-    let about = ObjectRef::new("Group", GROUP);
+    let about = ObjectRef::new(KindName::parse("Group").expect("a kind name"), GROUP);
     for (key, ai, leaf) in [
         ("resolution", AiRule::Never, "group.member"),
         ("poll", AiRule::IfSwitchedOn, "survey.invited"),

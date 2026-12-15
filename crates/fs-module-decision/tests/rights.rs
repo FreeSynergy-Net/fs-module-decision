@@ -18,6 +18,7 @@ use fs_interfaces::module::{Applied, Connection, Context, HiddenReason, Refusal,
 use fs_interfaces::object::{Budget, Permit};
 use fs_module_decision::rules::{NO_CONNECTION, NO_RIGHT, NOT_A_PERSON, NOT_THE_OWNER};
 use fs_module_decision::store::{Where, page};
+use fs_types::contract_name::{CheckedName, CommandKey};
 
 const UNKNOWN: &str = "urn:uuid:0190a000-0000-7000-8000-0000000000ff";
 const OWNED: [&str; 4] = [
@@ -147,7 +148,11 @@ impl Fx {
         record: Option<&str>,
         args: &[(&str, &str)],
     ) -> Result<Applied, String> {
-        let permit = Permit::of(permit.iter().copied(), vec![], Budget::default()).unwrap();
+        let keys: Vec<CommandKey> = permit
+            .iter()
+            .map(|k| CommandKey::parse(k).expect("a command key"))
+            .collect();
+        let permit = Permit::of(keys, vec![], Budget::default()).unwrap();
         if who.in_a_run() && !permit.lists(key) {
             return Err("outside-profile".into());
         }
@@ -156,7 +161,7 @@ impl Fx {
         }
         self.run_as(who.clone(), key, record, args)
             .await
-            .map_err(|r: Refusal| r.detail)
+            .map_err(|r: Refusal| r.detail().to_owned())
     }
 }
 
