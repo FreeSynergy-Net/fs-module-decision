@@ -726,7 +726,7 @@ dependencies = [
 
 [[package]]
 name = "fs-module-decision"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "capnp",
  "fs-interfaces",

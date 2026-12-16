@@ -7,3 +7,4 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [x] 2026-12-14 `human_only` on `decision.record` and `decision.purge`: checked in `catalog/commands.json` and covered by the test `the_declaration_says_human_only_for_exactly_the_persons_own_commands`. Re-check at the 0.7.1 contract.
 - [ ] CI line: run the check on pull requests (branch `unreviewed/pr-trigger`).
 - [ ] Program `fs-surveys` (repo FreeSynergy-Net/fs-surveys) depends on this module; keep both in step.
+- [ ] Build and package the decision service (today only the library crate is served). Owner: C7.

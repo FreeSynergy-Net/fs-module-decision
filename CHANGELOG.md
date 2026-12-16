@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.2
+
+- First registry version, a library crate only: the service is not built or packaged yet. Working version, only lightly tested, may change.
+- The 0.7.0 contract: rules as `Decide<Ask>`, `Refusal::from_wire`, typed `CommandKey` / `KindName`; `fs-interfaces` and `fs-rpc` 0.7.0, `fs-types` 0.1.13 from the registry, rust-version 1.95. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.0.1
 
 - First package (DS-6): the decision in typed tables (Popolo words), the kinds `resolution`, `poll`, `date-poll`, `decision.record` / `link` / `unlink`, `records.trash`, reading by page, rule R1 for effects. At this step the rules refused everything. `fs-tally` came from its commit then; now 0.4 from the registry.
