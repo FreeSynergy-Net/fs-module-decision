@@ -3,7 +3,7 @@
 FreeSynergy module `decision`: what was decided, by which kind of decision and which procedure. The words of the record follow
 the Popolo specification.
 
-**Status: 0.0.1, not released; core and maker for a linked program, no service binary yet.** What is here: the decision in typed tables; the kinds `resolution`, `poll` and
+**Status: 0.0.2, library crate only, working version; core and maker for a linked program, no service yet.** What is here: the decision in typed tables; the kinds `resolution`, `poll` and
 `date-poll` as objects; writing down a decision taken elsewhere; links to tasks; the trash; reading by page, narrowed by survey,
 task, what it is about and kind; the rule that an effect holds only commands its kind declared. What is NOT here yet: opening and
 closing a vote; kinds with an effect (`admission`, `join`, `widen`); the service binary; texts.
@@ -29,7 +29,7 @@ Licence: Apache-2.0.
 FreeSynergy-Modul `decision`: was beschlossen wurde, mit welcher Art von Entscheidung und welchem Verfahren. Die Wörter des
 Eintrags folgen der Popolo-Spezifikation.
 
-**Stand: 0.0.1, nicht veröffentlicht, noch kein Dienst.** Hier ist: der Beschluss in typisierten Tabellen; die Arten
+**Stand: 0.0.2, nur die Bibliothek, Arbeitsstand, noch kein Dienst.** Hier ist: der Beschluss in typisierten Tabellen; die Arten
 `resolution`, `poll` und `date-poll` als Objekte; das Festhalten eines anderswo getroffenen Beschlusses; Verknüpfungen zu
 Aufgaben; der Papierkorb; Lesen seitenweise, eingegrenzt nach Umfrage, Aufgabe, Gegenstand und Art; die Regel, dass eine Wirkung
 nur Befehle enthält, die ihre Art angemeldet hat. NOCH NICHT hier: Abstimmung eröffnen und schließen; Arten mit Wirkung; der
