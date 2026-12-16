@@ -1,6 +1,6 @@
 {
   "module": "decision",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "contract": "decision",
   "contract_version": "0.1.0",
   "scope": "own-contract",
