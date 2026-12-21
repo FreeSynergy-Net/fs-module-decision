@@ -38,3 +38,4 @@ What is left to complete THIS repo. Tick the existing line in the same commit th
 - [ ] 21.12. Six decision keys missing · record, link, unlink, delete, restore and purge are not in the interface keys; they block nothing for the survey window and are added additively later, one line each
 - [ ] 21.12. Supervised accounts "can vote" switch · The supervisor's switch is asked of the person module before the electorate of any kind; one rule in the module, not per kind
 - [ ] 21.12. Default branch is not main in three repos · PRs in fs-module-decision, fs-decisions and fs-server target a branch without the trigger, so the checks do not run · proposed repo: fs-module-decision, fs-decisions, fs-server
+- [ ] 21.12. Decision port cards D-C1 to D-C6, vote secrecy first · D-C4 first: a vote-secrecy rule and a review before decision.close is built
